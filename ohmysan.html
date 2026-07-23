@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OH MY SAN — Sandwich for you 🥪</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&family=Itim&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 🎨 COLOR PALETTE & VARIABLES --- */
+        :root {
+            --bg-cream: #FAF7F2;
+            --card-bg: #FFFFFF;
+            --accent-butter: #FFF3D6;
+            --accent-coral: #FF8A65;
+            --line-green: #06C755;
+            --line-green-hover: #05B34C;
+            --fb-blue: #1877F2;
+            --text-dark: #4A3E3D;
+            --text-muted: #8C827A;
+            --shadow: 0 10px 30px rgba(74, 62, 61, 0.06);
+            --radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- 📌 HEADER & NAVBAR --- */
+        header {
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .logo {
+            font-family: 'Itim', cursive;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-coral);
+        }
+
+        /* --- 🥪 HERO SECTION --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 5% 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-tag {
+            background-color: var(--accent-butter);
+            color: var(--text-dark);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-line {
+            background-color: var(--line-green);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(6, 199, 85, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-line:hover {
+            background-color: var(--line-green-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-fb {
+            background-color: var(--fb-blue);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(24, 119, 242, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-fb:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 450px;
+            height: 420px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            object-fit: cover;
+        }
+
+        /* --- 🍓 MENU SECTION --- */
+        .menu-section {
+            padding: 60px 5% 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 45px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            padding: 18px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            text-align: left;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 15px;
+        }
+
+        .menu-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .menu-card p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 12px;
+        }
+
+        .menu-card .price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-coral);
+        }
+
+        /* --- 📍 LOCATION & SOCIAL SECTION --- */
+        .contact-section {
+            background-color: #F4EFEA;
+            padding: 80px 5%;
+            border-top: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 360px;
+            border-radius: var(--radius);
+            border: none;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            background: var(--card-bg);
+            padding: 14px 20px;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            transition: all 0.3s;
+        }
+
+        .social-item:hover {
+            background: var(--accent-butter);
+        }
+
+        /* --- 🎈 FLOATING LINE BUTTON --- */
+        .floating-line {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--line-green);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(6, 199, 85, 0.4);
+            z-index: 1000;
+            font-size: 1.6rem;
+            transition: transform 0.3s;
+        }
+
+        .floating-line:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- 📱 RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 20px;
+            }
+            .hero-text h1 {
+                font-size: 2.1rem;
+            }
+            .btn-group {
+                justify-content: center;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 📌 HEADER -->
+    <header>
+        <div class="logo">
+            🥪 OH MY SAN
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">หน้าแรก</a></li>
+            <li><a href="#menu">เมนูแซนวิช</a></li>
+            <li><a href="#contact">พิกัดร้าน & ติดต่อ</a></li>
+        </ul>
+    </header>
+
+    <!-- 🥪 HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero-text">
+            <span class="hero-tag">Sandwich for you 🍓</span>
+            <h1>แซนวิชผลไม้สไตล์ญี่ปุ่น<br>สดชื่น ละมุนทุกคำ</h1>
+            <p>สัมผัสความอร่อยจากผลไม้สดคัดเกรด ไส้แน่น สีสันสดใสน่าทาน ประกบด้วยครีมสดนุ่มฟูสูตรพิเศษจาก OH MY SAN</p>
+            <div class="btn-group">
+                <a href="https://line.me" target="_blank" class="btn-line">
+                    💬 จอง/สั่งซื้อทาง LINE
+                </a>
+                <a href="https://www.facebook.com/OHMYSAND6" target="_blank" class="btn-fb">
+                    📘 เยี่ยมชม Facebook Page
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <!-- ภาพหลัก: Japanese Fruit Sando รวมผลไม้สด -->
+            <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80" alt="OH MY SAN Japanese Fruit Sandwich">
+        </div>
+    </section>
+
+    <!-- 🍓 MENU SECTION -->
+    <section class="menu-section" id="menu">
+        <h2 class="section-title">Recommended Fruit Sando 🥪</h2>
+        <p class="section-subtitle">เมนูแซนวิชผลไม้สดฉ่ำยอดฮิต รสชาติหวานเปรี้ยวกลมกล่อม</p>
+
+        <div class="menu-grid">
+            <!-- Card 1 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1603046891726-36bfd957e0bf?auto=format&fit=crop&w=600&q=80" alt="Strawberry Fruit Sando">
+                <h3>🍓 Strawberry Fruit Sando</h3>
+                <p>สตอเบอร์รี่สดลูกโตเรียงสวย ครีมสดนุ่มหอมหวานกำลังดี</p>
+                <div class="price">฿85 .-</div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="Kiwi Fresh Sando">
+                <h3>🥝 Kiwi Delight Sando</h3>
+                <p>กีวี่สดฉ่ำๆ ตัดรสชาติกับครีมนมฮอกไกโดนุ่มละมุน</p>
+                <div class="price">฿75 .-</div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=600&q=80" alt="Orange Sweet Sando">
+                <h3>🍊 Mandarin Orange Sando</h3>
+                <p>ส้มกลีบโตฉ่ำน้ำ เปรี้ยวหวานสดชื่น ตื่นตัวทุกคำ</p>
+                <div class="price">฿75 .-</div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=600&q=80" alt="Mixed Fruit Special">
+                <h3>🌈 Mixed Fruit Rainbow</h3>
+                <p>รวมมิตรผลไม้หลากสีสัน สตอเบอร์รี่ กีวี่ ส้ม ในชิ้นเดียว</p>
+                <div class="price">฿95 .-</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📍 LOCATION & CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <!-- Google Maps -->
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.641609117622!2d100.5014443!3d13.7563309!2m3!1f0!1f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDQ1JzIyLjgiTiAxMDDCsDMwJzA1LjIiRQ!52e0!3m2!1sth!2sth!4v1620000000000!5m2!1sth!2sth" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h2>ติดตาม & แวะมารับความสดชื่น 🏡</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">
+                    ทำสดใหม่ทุกวัน เปิดบริการ: 09:00 - 18:00 น. (หรือจนกว่าขนมจะหมด)
+                </p>
+
+                <div class="social-links">
+                    <a href="https://www.facebook.com/OHMYSAND6" target="_blank" class="social-item">
+                        📘 <strong>Facebook Page:</strong> OH MY SAN
+                    </a>
+                    <a href="https://line.me" target="_blank" class="social-item">
+                        💬 <strong>LINE Official:</strong> สั่งซื้อ/จองรอบขนม
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="social-item">
+                        📸 <strong>Instagram:</strong> @ohmysan.bakery
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎈 FLOATING LINE BUTTON -->
+    <a href="https://line.me" target="_blank" class="floating-line" title="จองทาง LINE">
+        💬
+    </a>
+
+</body>
+</html>
